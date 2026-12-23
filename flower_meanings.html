@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Flower Meanings | Lily Bloom{% endblock %}
+{% block content %}
+<section class="page-hero section-wrap">
+  <div class="eyebrow">THE LANGUAGE OF BLOOMS</div><h1>Say it with <em>flowers.</em></h1><p>Flowers can carry a feeling when words are hard to find. Here are a few classic meanings to inspire your next bouquet.</p>
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Flower Meanings</span></div>
+</section>
+<section class="meaning-grid-section section-wrap">
+  <div class="meaning-grid">
+  {% for item in meanings %}
+    <article class="meaning-card"><div class="meaning-card-top"><span class="meaning-symbol">{% if item.symbol == 'rose' %}❀{% elif item.symbol == 'tulip' %}♧{% elif item.symbol == 'sun' %}☼{% elif item.symbol == 'lily' %}✿{% elif item.symbol == 'sprig' %}❋{% else %}✾{% endif %}</span><span class="meaning-index">0{{ loop.index }}</span></div><h2>{{ item.flower }}</h2><p>{{ item.meaning }}</p><div class="meaning-colors">{{ item.colors }}</div></article>
+  {% endfor %}
+  </div>
+  <p class="small-note">Flower symbolism can vary by culture and tradition; use these meanings as inspiration rather than strict rules.</p>
+</section>
+<section class="contact-strip"><div class="contact-strip-inner"><div><div class="eyebrow">MAKE IT PERSONAL</div><h2>Choose a bloom that <em>says it for you.</em></h2><p>Explore the collection and find a bouquet that fits your moment.</p></div><a class="button button-light" href="{{ url_for('bouquets') }}">Find a bouquet ↗</a></div></section>
+{% endblock %}

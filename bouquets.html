@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% from "_bouquet_card.html" import bouquet_card %}
+{% block title %}Our Bouquets | Lily Bloom{% endblock %}
+{% block content %}
+<section class="page-hero section-wrap">
+  <div class="eyebrow">THE FLOWER COLLECTION</div><h1>Find your <em>kind of bloom.</em></h1><p>Browse by feeling, color, or occasion. There’s a bouquet for every story.</p>
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Our Bouquets</span></div>
+</section>
+<section class="shop-section section-wrap">
+  <div class="shop-toolbar">
+    <label class="search-box"><span>⌕</span><input id="bouquet-search" type="search" placeholder="Search flowers..." value="{{ query }}" aria-label="Search bouquets"><kbd>↵</kbd></label>
+    <div class="filter-chips" role="group" aria-label="Filter by category">
+      <button class="filter-chip {{ 'selected' if selected_category == 'all' else '' }}" data-filter="all" type="button">All flowers</button>
+      {% for c in categories %}<button class="filter-chip {{ 'selected' if selected_category == c.slug else '' }}" data-filter="{{ c.slug }}" type="button">{{ c.name }}</button>{% endfor %}
+      <button class="filter-chip" data-filter="favorites" type="button">♡ Favourites</button>
+    </div>
+  </div>
+  <div class="shop-result-line"><span id="result-count">{{ products|length }} bouquets</span><button class="clear-filters" type="button" id="clear-filters">Clear filters ↺</button></div>
+  <div class="bouquet-grid shop-grid" id="bouquet-grid">{% for p in products %}{{ bouquet_card(p) }}{% endfor %}</div>
+  <div class="empty-state" id="empty-state" hidden><span>✿</span><h3>No blooms found just yet.</h3><p>Try another search or clear your filters.</p><button class="button button-primary" id="empty-reset" type="button">Show all bouquets</button></div>
+</section>
+{% endblock %}

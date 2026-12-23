@@ -1,0 +1,16 @@
+{% macro bouquet_card(p) %}
+<article class="bouquet-card" data-category="{{ p.category }}" data-name="{{ p.name|lower }}" data-color="{{ p.color }}">
+  <div class="bouquet-photo">
+    <a href="{{ url_for('bouquets', q=p.name) }}" class="photo-link" aria-label="See details for {{ p.name }}">
+      <img src="{{ url_for('static', filename='images/' ~ p.image) }}" alt="{{ p.name }} bouquet" loading="lazy">
+    </a>
+    {% if p.featured %}<span class="photo-tag">Curated pick</span>{% endif %}
+    <button class="favorite-btn" type="button" data-favorite="{{ p.id }}" aria-label="Add {{ p.name }} to favourites" aria-pressed="false"><span>♡</span></button>
+  </div>
+  <div class="bouquet-info">
+    <div class="bouquet-title-row"><h3>{{ p.name }}</h3><span class="price">{{ "{:,}".format(p.price) }} <small>IQD</small></span></div>
+    <p>{{ p.description }}</p>
+    <div class="card-bottom"><span class="color-label"><i class="color-dot dot-{{ p.color }}"></i>{{ p.color|title }}</span><button class="text-link order-btn" type="button" data-product="{{ p.name }}" data-price="{{ p.price }}">Ask about this <span>↗</span></button></div>
+  </div>
+</article>
+{% endmacro %}

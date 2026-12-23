@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "_bouquet_card.html" import bouquet_card %}
+{% block content %}
+<section class="hero section-wrap">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="eyebrow-line"></span> FLOWERS, WITH FEELING</div>
+    <h1>Flowers for every <em>beautiful</em> moment.</h1>
+    <p class="hero-description">Thoughtfully arranged bouquets, soft colors, and little details that make someone’s day feel special.</p>
+    <div class="hero-actions"><a class="button button-primary" href="{{ url_for('bouquets') }}">Shop bouquets <span>↗</span></a><a class="button button-quiet" href="{{ url_for('flower_meanings') }}">Discover flower meanings <span>→</span></a></div>
+    <div class="hero-note"><span class="tiny-flower">✿</span><span>Made for the moments that matter.</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="hero-image-main"><img src="{{ url_for('static', filename='images/bouquet-24.jpg') }}" alt="Soft blush and cream flower bouquet"></div>
+    <div class="hero-image-small"><img src="{{ url_for('static', filename='images/bouquet-30.jpg') }}" alt="Pink tulips wrapped in blush paper"></div>
+    <div class="hero-stamp"><span>little things</span><strong>mean<br>everything</strong><i>✿</i></div>
+    <span class="hero-sparkle sparkle-one">✳</span><span class="hero-sparkle sparkle-two">✦</span>
+  </div>
+</section>
+<section class="category-section section-wrap">
+  <div class="section-heading"><div><div class="eyebrow">FIND YOUR FLOWERS</div><h2>A bouquet for <em>every story.</em></h2></div><a class="text-link" href="{{ url_for('bouquets') }}">View all bouquets <span>↗</span></a></div>
+  <div class="category-grid">
+    {% for c in categories %}
+    <a class="category-card" href="{{ url_for('bouquets', category=c.slug) }}">
+      <span class="category-icon">{% if c.slug == 'love' %}♡{% elif c.slug == 'graduation' %}✦{% elif c.slug == 'baby' %}❀{% elif c.slug == 'get-well' %}☼{% elif c.slug == 'gift' %}♧{% else %}✿{% endif %}</span>
+      <span class="category-name">{{ c.name }}</span><span class="category-arrow">↗</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+<section class="featured-section">
+  <div class="section-wrap">
+    <div class="section-heading"><div><div class="eyebrow">A FEW FAVOURITES</div><h2>Picked with <em>love.</em></h2><p class="section-subtitle">A small collection of bouquets to start your search.</p></div><a class="text-link" href="{{ url_for('bouquets') }}">Browse the collection <span>↗</span></a></div>
+    <div class="bouquet-grid">{% for p in featured %}{{ bouquet_card(p) }}{% endfor %}</div>
+  </div>
+</section>
+<section class="meaning-banner section-wrap">
+  <div class="meaning-banner-art"><img src="{{ url_for('static', filename='images/bouquet-05.jpg') }}" alt="Ivory flowers arranged with delicate branches" loading="lazy"><span class="round-caption">A little<br>language of<br>flowers <b>✿</b></span></div>
+  <div class="meaning-banner-copy"><div class="eyebrow">MORE THAN JUST FLOWERS</div><h2>Every bloom has a <em>meaning.</em></h2><p>From the warmth of a sunflower to the quiet elegance of a lily, discover the little messages flowers can carry.</p><a class="button button-outline" href="{{ url_for('flower_meanings') }}">Explore flower meanings <span>↗</span></a></div>
+</section>
+<section class="contact-strip">
+  <div class="contact-strip-inner"><div><div class="eyebrow">HAVE A FLOWER IN MIND?</div><h2>Let’s find your <em>perfect bouquet.</em></h2><p>Tell us what you’re celebrating and we’ll help you explore the options.</p></div><a class="button button-light" href="{{ url_for('about') }}#contact">Get in touch <span>↗</span></a></div>
+</section>
+{% endblock %}

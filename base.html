@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8f8">
+  <meta name="description" content="Lily Bloom — flowers for every beautiful moment. Explore thoughtful bouquets, flower meanings, and gift inspiration.">
+  <title>{% block title %}Lily Bloom | Flowers for Every Beautiful Moment{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/main.js') }}"></script>
+</head>
+<body data-whatsapp="{{ whatsapp_number }}">
+  <div class="announcement">A little beauty for every beautiful moment <span aria-hidden="true">✿</span></div>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('home') }}" aria-label="Lily Bloom home">
+      <span class="brand-mark">l<span>✿</span></span>
+      <span class="brand-words"><strong>Lily Bloom</strong><small>FLOWER BOUTIQUE</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a class="{{ 'active' if active_page == 'home' else '' }}" href="{{ url_for('home') }}">Home</a>
+      <a class="{{ 'active' if active_page == 'bouquets' else '' }}" href="{{ url_for('bouquets') }}">Our Bouquets</a>
+      <a class="{{ 'active' if active_page == 'meanings' else '' }}" href="{{ url_for('flower_meanings') }}">Flower Meanings</a>
+      <a class="{{ 'active' if active_page == 'about' else '' }}" href="{{ url_for('about') }}">Our Story</a>
+    </nav>
+    <a class="header-cta" href="{{ url_for('bouquets') }}">Explore flowers <span>↗</span></a>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <a class="brand footer-brand" href="{{ url_for('home') }}">
+        <span class="brand-mark">l<span>✿</span></span>
+        <span class="brand-words"><strong>Lily Bloom</strong><small>FLOWER BOUTIQUE</small></span>
+      </a>
+      <p>Flowers for the words you can’t always say.</p>
+      <div class="footer-links">
+        <a href="{{ url_for('bouquets') }}">Shop bouquets</a>
+        <a href="{{ url_for('flower_meanings') }}">Flower meanings</a>
+        <a href="{{ url_for('about') }}">About & contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Lily Bloom</span><span>Made with care, one bloom at a time.</span></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

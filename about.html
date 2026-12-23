@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Our Story & Contact | Lily Bloom{% endblock %}
+{% block content %}
+<section class="page-hero section-wrap">
+  <div class="eyebrow">A LITTLE ABOUT US</div><h1>Made for the moments <em>that matter.</em></h1><p>Lily Bloom is a flower boutique website concept inspired by thoughtful gifts, soft colors, and the feelings we share through flowers.</p>
+  <div class="breadcrumb"><a href="{{ url_for('home') }}">Home</a><span>/</span><span>Our Story</span></div>
+</section>
+<section class="story-layout section-wrap">
+  <div class="story-image"><img src="{{ url_for('static', filename='images/bouquet-08.jpg') }}" alt="Pastel flower bouquet" loading="lazy"><span class="story-note">A bloom for<br>every feeling <b>✿</b></span></div>
+  <div class="story-copy"><div class="eyebrow">THE IDEA BEHIND LILY BLOOM</div><h2>Small details.<br><em>Beautiful feelings.</em></h2><p>This project brings together a love of flowers and a curiosity for web development. The goal is to make browsing bouquets feel simple, calm, and a little special.</p><p>From occasion-based collections to flower meanings, every section is designed to help visitors find inspiration for a thoughtful gift.</p><div class="story-values"><span>Thoughtful design</span><span>Soft floral palette</span><span>Easy browsing</span></div></div>
+</section>
+<section class="contact-section section-wrap" id="contact"><div class="contact-card"><div class="eyebrow">SAY HELLO</div><h2>Let’s talk <em>flowers.</em></h2><p>Have a question about a bouquet? Choose a contact option below. WhatsApp stays optional until a contact number is configured.</p>
+  <div class="contact-actions">
+    {% if whatsapp_number %}
+      <a class="button button-primary" href="https://wa.me/{{ whatsapp_number }}?text=Hello%20Lily%20Bloom%2C%20I%27d%20like%20to%20ask%20about%20your%20bouquets." target="_blank" rel="noopener noreferrer">Chat on WhatsApp <span>↗</span></a>
+    {% else %}
+      <button class="button button-primary whatsapp-demo" type="button">WhatsApp <span>↗</span></button>
+      <span class="contact-hint">Demo mode — a WhatsApp number has not been added.</span>
+    {% endif %}
+  </div>
+  <p class="privacy-note"><span>♡</span> Your privacy matters. No WhatsApp account connection is required by this website.</p>
+</div></section>
+{% endblock %}
